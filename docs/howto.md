@@ -260,6 +260,19 @@ docker context, so existing projects work unchanged:
   project or local scope of the directory `run.sh` runs from also counts as
   a clash; remove it or rename it to let the unit manage the user-scope
   copy.
+- **Per-project servers (Azure, AWS, gcloud, GitLab, Playwright).** These
+  live in `dotfiles/mcp-projects.conf` and are never added globally. In a
+  project's root run `mcp-project.sh add azure aws` (or any catalogue name;
+  `mcp-project.sh list` shows them). Claude Code gets a `.mcp.json` in the
+  project (it asks once before using it — commit the file or ignore it),
+  Gemini CLI a `.gemini/settings.json` entry, and Codex, which has no
+  project scope, a printed `~/.codex/config.toml` block to paste.
+  `mcp-project.sh remove <name>` undoes it. Sign-ins: `az login`,
+  `aws configure`, `gcloud init` (cloud-clis unit); GitLab authorises in the
+  browser from `/mcp`. The unit installs `uv` because the AWS entry runs
+  AWS's proxy under `uvx`. Full inventory, tuning flags (Azure namespaces
+  and `--read-only`, AWS region and profile) and context notes:
+  [docs/mcp.md](mcp.md).
 
 ## codex
 

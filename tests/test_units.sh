@@ -60,5 +60,13 @@ assert_ok "gemini-cli before mcp-servers" test "$(idx_of gemini-cli)" -lt "$(idx
 assert_ok "codex before mcp-servers" test "$(idx_of codex)" -lt "$(idx_of mcp-servers)"
 assert_ok "claude-code before mcp-servers" test "$(idx_of claude-code)" -lt "$(idx_of mcp-servers)"
 assert_ok "mcp-servers before vscode" test "$(idx_of mcp-servers)" -lt "$(idx_of vscode)"
+assert_eq "MCP servers (context7, GitHub; per-project catalogue)" "$(app_name_for mcp-servers)" "mcp-servers name"
+# the unit installs github-mcp-server (roster's github entry) and uv (the
+# catalogue's aws proxy); the catalogue itself is never applied globally
+out="$(DRY_RUN=1 mcp_servers_install 2>/dev/null)"
+assert_contains "$out" "[dry-run] brew install github-mcp-server" "mcp-servers installs github-mcp-server"
+assert_contains "$out" "[dry-run] brew install uv" "mcp-servers installs uv"
+assert_not_contains "$out" "azure" "catalogue entries are not applied in user scope"
+assert_not_contains "$out" "mcp-proxy-for-aws" "aws proxy is not applied in user scope"
 
 finish

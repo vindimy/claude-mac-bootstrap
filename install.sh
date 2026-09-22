@@ -39,5 +39,6 @@ link "$REPO/dotfiles/.zprofile" "$HOME/.profile"
 link "$REPO/bin/dropbox-ignore-git.sh" "$HOME/.local/bin/dropbox-ignore-git.sh"
 link "$REPO/bin/claude-context-audit.sh" "$HOME/.local/bin/claude-context-audit.sh"
 link "$REPO/bin/github-mcp.sh" "$HOME/.local/bin/github-mcp.sh"
+link "$REPO/bin/mcp-project.sh" "$HOME/.local/bin/mcp-project.sh"
 
 echo "done"
