@@ -92,7 +92,8 @@ ensure_privoxy() {
     return 1
   fi
   log "socks-proxy: installing privoxy (the HTTP-to-SOCKS5 bridge)"
-  brew install privoxy >/dev/null || { err "brew install privoxy failed"; return 1; }
+  # Output is hidden, so Homebrew's ask-mode prompt would hang unseen.
+  HOMEBREW_NO_ASK=1 brew install privoxy >/dev/null || { err "brew install privoxy failed"; return 1; }
   find_privoxy >/dev/null
 }
 

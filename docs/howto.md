@@ -45,6 +45,14 @@ per app (apps with nothing beyond "it installs" are omitted).
 - Per-machine app selection lives in `~/.mac-bootstrap/apps.conf` (outside the
   repo, machine-local by design).
 - `DRY_RUN=1 ./run.sh` prints every mutating command instead of running it.
+- Homebrew's ask mode (the "Do you want to proceed with the upgrade? [y/n]"
+  shown before installs and upgrades that pull in dependencies) is switched
+  off: `lib/common.sh` exports `HOMEBREW_NO_ASK=1` for every brew call
+  `run.sh` and `update.sh` make, and `bin/socks-proxy.sh` sets it for its
+  privoxy install. Your own shell keeps asking unless you export it there too.
+  The first-time Homebrew *installer* still asks for your password and
+  a RETURN; its non-interactive mode needs sudo already cached and would fail
+  on a fresh machine.
 - If a cask uninstall fails with "It seems there is already an App at
   '/opt/homebrew/Caskroom/...'", an earlier uninstall was interrupted after
   Homebrew copied the app back into the Caskroom. `run.sh` offers to retry

@@ -7,6 +7,8 @@
 #   outdated --cask NAME   exit 1 when NAME appears in $FAKE_BREW_OUTDATED
 #   install|reinstall|upgrade|uninstall
 #                          log only; exit 1 when the verb is in $FAKE_BREW_FAIL
+# Like Homebrew's default ask mode, install/reinstall/upgrade refuse (exit 1,
+# "would ask") unless $HOMEBREW_NO_ASK is set or -y/--yes/--no-ask is passed.
 set -u
 printf '%s\n' "$*" >>"${FAKE_BREW_LOG:?}"
 verb="${1:-}"
@@ -33,6 +35,15 @@ case "$verb" in
     exit 0
     ;;
   install | reinstall | upgrade | uninstall)
+    if [ "$verb" != uninstall ] && [ -z "${HOMEBREW_NO_ASK:-}" ]; then
+      case " $* " in
+        *" -y "* | *" --yes "* | *" --no-ask "*) ;;
+        *)
+          echo "fake brew: $verb would ask for confirmation (HOMEBREW_NO_ASK unset)" >&2
+          exit 1
+          ;;
+      esac
+    fi
     case " ${FAKE_BREW_FAIL:-} " in
       *" $verb "*) exit 1 ;;
     esac

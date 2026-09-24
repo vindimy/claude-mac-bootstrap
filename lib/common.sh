@@ -9,6 +9,11 @@ err()  { printf 'error: %s\n' "$*" >&2; }
 
 DRY_RUN="${DRY_RUN:-0}"
 
+# Homebrew's default ask mode stops install/reinstall/upgrade at "Do you want
+# to proceed with the upgrade? [y/n]"; runs must stay unattended. Exported so
+# it reaches brew wherever a unit calls it.
+export HOMEBREW_NO_ASK=1
+
 # Run a mutating command, or print it under --dry-run.
 run_cmd() {
   if [ "$DRY_RUN" = 1 ]; then
