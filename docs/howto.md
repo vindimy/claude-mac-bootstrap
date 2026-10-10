@@ -398,6 +398,21 @@ docker context, so existing projects work unchanged:
 - **Removal.** Deselecting an agent CLI leaves its extension in VS Code
   (uninstall it from the Extensions view). Deselecting `vscode` with zap
   removes `~/.vscode` and the app's user settings along with the app.
+- **Copilot chat: skills and Claude plugins.** Copilot reads personal
+  skills from `~/.agents/skills` and `~/.claude/skills` with no setup, so
+  everything the agent-skills units install shows up. Skills whose
+  frontmatter sets `disable-model-invocation: true` (most of the
+  mattpocock suite, e.g. `/setup-matt-pocock-skills`) appear only in the
+  `/` menu, never in the model's own list — expected, not a failed load.
+  Copilot does not read `~/.claude/plugins`, so on every install/update the
+  unit lists each plugin enabled in `~/.claude/settings.json` in
+  `chat.pluginLocations` of VS Code's user `settings.json` (Copilot shows
+  their skills as `/<plugin>:<skill>`). Only entries under
+  `~/.claude/plugins/` are touched; they are rewritten each run because a
+  plugin update moves its version directory. A `settings.json` with
+  comments is refused (the unit fails, the file is untouched). superpowers
+  is both a Claude plugin and a Codex-only skill set in `~/.agents/skills`,
+  so Copilot lists its skills twice (bare and `superpowers:` prefixed).
 
 ## socks-proxy (VS Code agents over an SSH tunnel)
 
