@@ -19,7 +19,7 @@ so a server only some projects need stays per-project.
 | Name | Scope | Transport | Needs | Notes |
 |---|---|---|---|---|
 | `context7` | global | stdio, `npx -y @upstash/context7-mcp` | Node | Library docs lookup. No account. 2 tools |
-| `github` | global | stdio, `~/.local/bin/github-mcp.sh` | `gh auth login`; `github-mcp-server` formula (installed by the unit) | Token taken from `gh auth token` at launch, nothing stored in agent configs. Toolsets limited to `repos,issues,pull_requests`; widen in `bin/github-mcp.sh` |
+| `github` | global | stdio, `~/.local/bin/github-mcp.sh` | `gh auth login`; `github-mcp-server` formula (installed by the unit) | Token taken from `gh auth token` at launch, nothing stored in agent configs. Toolsets limited to `issues,pull_requests`; widen in `bin/github-mcp.sh` |
 | `plugin:cloudflare:cloudflare` | global, Claude Code only | http, `https://mcp.cloudflare.com/mcp` | OAuth: `/mcp` → select it → approve in the browser | Bundled by the `cloudflare` plugin (`claude-plugins` unit). Shows "Needs authentication" until authorised once per machine |
 | `plugin:context-mode:context-mode` | global, Claude Code only | stdio, node | nothing | Bundled by the `context-mode` plugin. Seven of its rarely used tools are denied in `dotfiles/.claude/settings.json` to keep the payload small |
 | `azure` | per-project | stdio, `npx -y @azure/mcp@latest server start --mode namespace` | `az login` (cloud-clis unit); Node LTS | Official Azure MCP Server. Namespace mode exposes one tool per Azure service instead of hundreds; see tuning below |

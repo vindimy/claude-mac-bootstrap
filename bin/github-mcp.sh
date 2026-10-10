@@ -6,6 +6,8 @@
 # CLI launch this — sometimes from a GUI app whose PATH lacks Homebrew, hence
 # the explicit lookup. Toolsets are limited to keep every agent's tool list
 # (and Claude Code's per-turn payload) small; widen the list here if needed.
+# repos was dropped 2026-10-10: its 19 tools (~4.7k tokens a turn in Claude
+# Code) duplicate what git and gh already do.
 set -u
 
 find_bin() {
@@ -31,4 +33,4 @@ if ! token="$("$gh" auth token 2>/dev/null)" || [ -z "$token" ]; then
   echo "github-mcp: gh is not logged in — run: gh auth login" >&2
   exit 1
 fi
-GITHUB_PERSONAL_ACCESS_TOKEN="$token" exec "$server" stdio --toolsets repos,issues,pull_requests
+GITHUB_PERSONAL_ACCESS_TOKEN="$token" exec "$server" stdio --toolsets issues,pull_requests

@@ -18,7 +18,7 @@ export PATH="$SANDBOX/bin:$PATH"
 w="$REPO_ROOT/bin/github-mcp.sh"
 
 assert_ok "launcher is executable" test -x "$w"
-assert_eq "tok123 stdio --toolsets repos,issues,pull_requests" "$("$w")" "token via env; stdio with limited toolsets"
+assert_eq "tok123 stdio --toolsets issues,pull_requests" "$("$w")" "token via env; stdio with limited toolsets"
 out="$(FAKE_GH_RC=1 "$w" 2>&1)"; rc=$?
 assert_eq "1" "$rc" "gh not logged in -> rc 1"
 assert_contains "$out" "gh auth login" "gh not logged in -> hint"

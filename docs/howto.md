@@ -256,8 +256,9 @@ docker context, so existing projects work unchanged:
   `gemini mcp list`.
 - **github.** `bin/github-mcp.sh` (linked into `~/.local/bin`) runs the
   `github-mcp-server` formula with the token from `gh auth token`; run
-  `gh auth login` once. Toolsets are limited to `repos,issues,pull_requests`
-  — edit the `--toolsets` list in the script to widen.
+  `gh auth login` once. Toolsets are limited to `issues,pull_requests`
+  (`repos` dropped 2026-10-10: 19 tools, ~4.7k tokens a turn, all covered
+  by `git` and `gh`) — edit the `--toolsets` list in the script to widen.
 - **Context cost.** Every server's tools ride along in Claude Code's per-turn
   payload. Run `claude-context-audit.sh` after a roster change; trim
   individual tools with bare `mcp__<server>__<tool>` names in
