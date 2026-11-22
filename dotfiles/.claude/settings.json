@@ -90,12 +90,12 @@
   "skipDangerousModePermissionPrompt": true,
   "theme": "auto",
   "agentPushNotifEnabled": false,
-  "disableBundledSkills": true,
-  "disableWorkflows": true,
-  "disableRemoteControl": true,
+  "disableBundledSkills": false,
+  "disableWorkflows": false,
+  "disableRemoteControl": false,
   "disableClaudeAiConnectors": true,
   "enableArtifact": false,
-  "autoMemoryEnabled": false,
+  "autoMemoryEnabled": true,
   "permissions": {
     "deny": [
       "DesignSync",
