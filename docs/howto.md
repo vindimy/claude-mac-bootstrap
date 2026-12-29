@@ -521,6 +521,12 @@ Apple Intelligence) fully take effect after logout or restart.
   MacBook Air's battery life. `disksleep 0` only stops macOS from spinning
   drives down — a drive whose own firmware has an idle timer still sleeps and
   needs the vendor's tool (e.g. Seagate/WD dashboard).
+- Power failure: on Macs that support it (desktops: Mac mini, Studio, iMac),
+  the Mac starts up again by itself when power comes back (`pmset autorestart
+  1`, System Settings > Energy > "Start up automatically after a power
+  failure"). Laptops have no such setting; there it is skipped, since they
+  ride out an outage on battery. `pmset -g cap` lists `autorestart` if the
+  Mac has the setting.
 - Spotlight: indexing off on every mounted external volume. Re-run
   `./update.sh` after attaching a new drive to cover it. To also drop an
   existing index and reclaim the space on a drive: `sudo mdutil -E /Volumes/<name>`
@@ -549,16 +555,17 @@ No`, the fix is a Thunderbolt/USB4 enclosure, not a command.
 **Verify after applying:**
 
 ```sh
-pmset -g custom                                  # AC Power: sleep 0, disksleep 0, powernap 0
+pmset -g custom                                  # AC Power: sleep 0, disksleep 0, powernap 0, autorestart 1 (desktops)
 mdutil -s -a                                     # externals: Indexing disabled
 launchctl print-disabled gui/$(id -u) | grep -E 'Siri.agent|photoanalysisd|mediaanalysisd'
 defaults read com.apple.assistant.support 'Assistant Enabled'   # 0
 ```
 
 **Reverting** (`run.sh`, deselect, choose `zap`) restores the recorded Apple
-silicon power defaults (`sleep 1 disksleep 10 powernap 1`; `disksleep 10` on
-battery), turns indexing back on for external volumes, re-enables the three
-agents and Siri, and deletes the remaining managed keys.
+silicon power defaults (`sleep 1 disksleep 10 powernap 1`, plus `autorestart 0`
+on desktops; `disksleep 10` on battery), turns indexing back on for external
+volumes, re-enables the three agents and Siri, and deletes the remaining
+managed keys.
 
 ## telegram
 

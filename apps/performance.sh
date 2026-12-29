@@ -9,7 +9,7 @@
 # docs/superpowers/specs/2026-09-04-macos-hardening-design.md
 APP_NAME="macOS Performance Tuning"
 APP_CATEGORY="System Tools"
-APP_NOTE="Needs sudo. On AC power: never sleep, disks never sleep, Power Nap off (battery: disks never sleep, rest untouched). Spotlight indexing off on external volumes. Off: Siri, Apple Intelligence (macOS 15+), Photos/media analysis agents, Handoff, crash dialogs and analytics upload. Siri/Spotlight suggestions, TRIM and ~/Library/Caches indexing are reported with manual steps (docs/howto.md). Log out or restart for everything to take effect."
+APP_NOTE="Needs sudo. On AC power: never sleep, disks never sleep, Power Nap off, start up after a power failure on desktops (battery: disks never sleep, rest untouched). Spotlight indexing off on external volumes. Off: Siri, Apple Intelligence (macOS 15+), Photos/media analysis agents, Handoff, crash dialogs and analytics upload. Siri/Spotlight suggestions, TRIM and ~/Library/Caches indexing are reported with manual steps (docs/howto.md). Log out or restart for everything to take effect."
 
 PERF_UID="$(id -u)"
 PERF_AGENTS="com.apple.Siri.agent com.apple.photoanalysisd com.apple.mediaanalysisd"
@@ -26,6 +26,11 @@ perf_macos_major() { sw_vers -productVersion | cut -d. -f1; }
 
 perf_has_battery() { pmset -g custom 2>/dev/null | grep -q '^Battery Power:'; }
 
+# "Start up automatically after a power failure". Desktops (Mac mini, Studio,
+# iMac) list it in `pmset -g cap`; laptops do not, as they ride out an outage
+# on battery.
+perf_has_autorestart() { pmset -g cap 2>/dev/null | awk '$1 == "autorestart" { f = 1 } END { exit !f }'; }
+
 # perf_pmset_is "AC Power"|"Battery Power" key value
 perf_pmset_is() {
   local got
@@ -40,6 +45,9 @@ perf_power_apply() {
   # disksleep 0 stops macOS spinning disks down; drives whose firmware has its
   # own idle timer still sleep on their own (vendor tool needed for those).
   run_cmd sudo pmset -c sleep 0 disksleep 0 powernap 0 || return 1
+  if perf_has_autorestart; then
+    run_cmd sudo pmset -c autorestart 1 || return 1
+  fi
   if perf_has_battery; then
     run_cmd sudo pmset -b disksleep 0 || return 1
   fi
@@ -50,6 +58,7 @@ perf_power_ok() {
   perf_pmset_is "AC Power" sleep 0 || return 1
   perf_pmset_is "AC Power" disksleep 0 || return 1
   perf_pmset_is "AC Power" powernap 0 || return 1
+  if perf_has_autorestart; then perf_pmset_is "AC Power" autorestart 1 || return 1; fi
   if perf_has_battery; then perf_pmset_is "Battery Power" disksleep 0 || return 1; fi
   return 0
 }
@@ -57,6 +66,7 @@ perf_power_ok() {
 perf_power_revert() {
   # shellcheck disable=SC2086
   run_cmd sudo pmset -c $PERF_PMSET_DEFAULT_AC
+  if perf_has_autorestart; then run_cmd sudo pmset -c autorestart 0; fi
   if perf_has_battery; then
     # shellcheck disable=SC2086
     run_cmd sudo pmset -b $PERF_PMSET_DEFAULT_BATT
