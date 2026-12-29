@@ -155,12 +155,11 @@ docker context, so existing projects work unchanged:
   `dotfiles/.claude/statusline-command.sh` whenever it differs). It is what
   `statusLine.command` in settings.json runs; edit the repo copy to change
   the status line's fields or colors. It needs `jq`, which macOS ships.
-- **Auto memory is off.** `autoMemoryEnabled: false` in the managed
-  settings.json turns off Claude Code's per-project auto memory
+- **Auto memory is on.** `autoMemoryEnabled: true` in the managed
+  settings.json turns on Claude Code's per-project auto memory
   (`~/.claude/projects/<project>/memory/`), in the terminal and in the VS
-  Code extension alike (same CLI, same file). Memory files written before the
-  change stay on disk; delete them by hand if unwanted. To allow it for one
-  project, set `autoMemoryEnabled: true` in that project's
+  Code extension alike (same CLI, same file). To turn it off for one
+  project, set `autoMemoryEnabled: false` in that project's
   `.claude/settings.local.json` — project and local settings override the
   user file.
 - The `claude-plugins` unit re-applies the settings after installing

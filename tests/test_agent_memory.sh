@@ -175,6 +175,6 @@ assert_fail "broken settings.json -> unit fails" gemini_cli_update
 assert_eq "not json" "$(cat "$G")" "broken settings.json untouched"
 
 # ---- claude-code: the managed settings file pins it ------------------------
-assert_eq "False" "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("autoMemoryEnabled"))' "$REPO_ROOT/dotfiles/.claude/settings.json")" "repo settings.json sets autoMemoryEnabled false"
+assert_eq "True" "$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("autoMemoryEnabled"))' "$REPO_ROOT/dotfiles/.claude/settings.json")" "repo settings.json sets autoMemoryEnabled true"
 
 finish
